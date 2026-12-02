@@ -111,7 +111,6 @@ You have two options to install/update this firmware:
 
 - b) Configure your build from scratch.
     - Set `ini_use_config = none` in [`Marlin/config.ini`](/Marlin/config.ini) and edit `Configuration.h` / `Configuration_adv.h` manually.
-    - [User configurations](/config) **are neither updated nor maintaned**. Please, read the readme.md inside the config folder. **Don't copy paste these files.**
     - [Marlin configurations](https://github.com/MarlinFirmware/Configurations/tree/import-2.1.x/config/examples/Anet) can also be a place to take a look. **Don't copy paste these files** as there could be a version mismatch between them and this repo.
     - Fine tunning could be needed (e.g. XYZE [steps](https://marlinfw.org/docs/gcode/M092.html) or offsets, Jerks, JD, LA, etc).
 
