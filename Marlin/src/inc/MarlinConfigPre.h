@@ -43,10 +43,6 @@
  *     Configuration_adv.h (if not Config.h)
  */
 
-#ifdef ET_EASY_CONFIG
-  #include "EasyConfigMain.h"
-#endif
-
 #include "Conditionals-1-axes.h"
 #include "Conditionals-2-LCD.h"
 #include "Conditionals-3-etc.h"

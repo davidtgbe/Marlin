@@ -277,8 +277,6 @@ static void _lcd_goto_next_corner() {
     return probe_triggered;
   }
 
-#pragma GCC push_options
-#pragma GCC optimize ("-O0")
   void _lcd_test_corners() {
     bed_corner = TERN0(BED_TRAMMING_INCLUDE_CENTER, center_index);
     last_z = BED_TRAMMING_HEIGHT;
@@ -323,7 +321,7 @@ static void _lcd_goto_next_corner() {
     ui.goto_screen(_lcd_draw_level_prompt); // prompt for bed leveling
     ui.set_selection(true);
   }
-#pragma GCC pop_options
+
 #endif // BED_TRAMMING_USE_PROBE
 
 void _lcd_bed_tramming_homing() {

@@ -74,14 +74,45 @@ You have two options to install/update this firmware:
 1. Download or clone this [repo](https://github.com/davidtgbe/Marlin/archive/master.zip). Ensure you build the firmware with **latest sources**, as firmware.srec file will not be built with older sources.
 
 2. You have two options to configure your own Marlin build:
-- a) **Recommended**. Use [EasyConfig](/Marlin/EasyConfig.h) for a simple configuration experience.
-    - Make sure you read the whole EasyConfig.h file carefully. It contains instructions to configure it.
-    - EasyConfig will override some paremeters of configuration.h and configuration_adv.h.
+- a) **Recommended — `Marlin/config.ini` (replaces legacy `EasyConfig.h`):**
+    - **`EasyConfig.h` is no longer used.** Configuration is now managed natively through [`Marlin/config.ini`](/Marlin/config.ini), which automatically applies your selected sections to `Configuration.h` and `Configuration_adv.h` before building, keeping Marlin's core configuration files clean.
+    - Open [`Marlin/config.ini`](/Marlin/config.ini) and edit the `ini_use_config` line under `[config:base]` by combining:
+      `et_base, <model>, <board>, <levelling>, <z_homing>, [optional mods...]`
+
+    #### ET Series Default Specifications & `config.ini` Presets
+
+    | Model | Size (mm) | Autolevel | Homing Z-Dir | Physical Endstops | Drivers | `ini_use_config` (Stock) |
+    | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+    | **ET4** | 220×220×250 | Film strip | UP | X-L, Y-B, Z-T | A4988 | `et_base, et4, board_noisy, lv_film_strip, z_home_up` |
+    | **ET4X** | 220×220×250 | None | DOWN | X-L, Y-B, Z-B | A4988 | `et_base, et4x, board_noisy, lv_none, z_home_down` |
+    | **ET4+** | 220×220×250 | Capacitive | DOWN | X-L, Y-B | A4988 | `et_base, et4_plus, board_noisy, lv_mounted_probe, z_home_down` |
+    | **ET4 PRO** | 220×220×250 | Capacitive | DOWN | X-L, Y-B | TMC2208 | `et_base, et4_pro, board_silent, lv_mounted_probe, z_home_down` |
+    | **ET5** | 300×300×400 | Capacitive | DOWN | X-L, Y-B | A4988 | `et_base, et5, board_noisy, lv_mounted_probe, z_home_down` |
+    | **ET5X** | 300×300×400 | Capacitive | DOWN | X-L, Y-B | A4988 | `et_base, et5x, board_noisy, lv_mounted_probe, z_home_down` |
+    | **ET5 PRO** | 300×300×400 | Capacitive | DOWN | X-L, Y-B | TMC2208 | `et_base, et5_pro, board_silent, lv_mounted_probe, z_home_down` |
+
+    *Physical endstops legend: Axis + (L=Left, R=Right, F=Front, B=Back, T=Top, B=Bottom).*
+
+    #### Available `config.ini` Sections (Hardware & Mods)
+
+    | Category | Section | Description |
+    | :--- | :--- | :--- |
+    | **Base** | `et_base` | Required. Common Anet ET4/ET5 settings (serial, PID, TFT Color UI, touch, PLR, SD, etc.). |
+    | **Model** | `et4`, `et4x`, `et4_plus`, `et4_pro`, `et5`, `et5x`, `et5_pro` | Bed size, axis limits, TFT (`2.8"` for ET4 / `3.5"` for ET5), and machine name. |
+    | **Board** | `board_noisy`, `board_silent` | `BOARD_ANET_ET4` (A4988) or `BOARD_ANET_ET4P` (TMC2208 standalone). |
+    | **Levelling** | `lv_none`, `lv_film_strip`, `lv_mounted_probe`, `lv_bltouch` | No ABL, nozzle film strip, capacitive/inductive probe, or BLTouch. |
+    | **Z Homing** | `z_home_up`, `z_home_down`, `z_endstop_phys` | Z homing direction (`+1` / `-1`). Append `z_endstop_phys` if keeping a physical Z endstop with a probe. |
+    | **Mods** | `mod_bmg`, `mod_bmg_mini`, `mod_v6` | BMG extruder (415 steps/mm, inverted E0), BMG Mini (140 steps/mm), or E3D V6 thermistor (`TEMP_SENSOR_0 = 5`). |
+
+    **Example (ET4 with silent board, BLTouch, Z homing down, and BMG extruder):**
+    ```ini
+    ini_use_config = et_base, et4, board_silent, lv_bltouch, z_home_down, mod_bmg
+    ```
+
 - b) Configure your build from scratch.
+    - Set `ini_use_config = none` in [`Marlin/config.ini`](/Marlin/config.ini) and edit `Configuration.h` / `Configuration_adv.h` manually.
     - [User configurations](/config) **are neither updated nor maintaned**. Please, read the readme.md inside the config folder. **Don't copy paste these files.**
     - [Marlin configurations](https://github.com/MarlinFirmware/Configurations/tree/import-2.1.x/config/examples/Anet) can also be a place to take a look. **Don't copy paste these files** as there could be a version mismatch between them and this repo.
-    - Make sure to modify your config.h and config_adv.h according to your ET4/5 model (ET4, ET5, ET4 PRO, ET4+, ...)
-    - Settings as driver model (A4988/TMC2208), Z endstop position (UP/DOWN), TFT resolution, XYZ size, homming offsets, auto bed levelling sensor, etc, need to be defined according to your model.
     - Fine tunning could be needed (e.g. XYZE [steps](https://marlinfw.org/docs/gcode/M092.html) or offsets, Jerks, JD, LA, etc).
 
 4. Build project with platform.io on VS code is recommended. Default environment to build is set to **Anet_ET4_OpenBLT**.

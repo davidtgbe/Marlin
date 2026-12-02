@@ -23,8 +23,6 @@
 
 // Anet ET4/ET5 Black Theme
 
-#define MOVE_AXIS_SCREEN  // Special "Move Axis" screen activated by touching coordinates area
-
 #define COLOR_RED2              0xF003 // #F70019
 #define COLOR_ORANGE2           0xFDE0 // #FFBE00
 #define COLOR_LIME2             0xA7E0 // #A5FF00
