@@ -110,7 +110,6 @@ float axis_unit = 10;
 int16_t update_time_value = 0;
 
 bool poweroff_continue = false;
-char commandbuf[30];
 
 static SovolPage change_page_number = ID_Startup;
 
@@ -150,7 +149,7 @@ void RTS::sdCardInit() {
       if (j >= filenamelen) { addrnum++; continue; }
 
       if (j >= FILENAME_LEN) {
-        strncpy(&pFilename[FILENAME_LEN - 3], "..", 2);
+        strncpy(&pFilename[FILENAME_LEN - 3], "..", 3);
         pFilename[FILENAME_LEN - 1] = '\0';
         j = FILENAME_LEN - 1;
       }
@@ -263,7 +262,7 @@ void RTS::init() {
         showcount++;
       }
     }
-    queue.enqueue_now(F("M420 S1"));
+    queue.enqueue_now(F("M420S1"));
   #endif
   last_zoffset = zprobe_zoffset = probe.offset.z;
   sendData(probe.offset.z * 100, AUTO_BED_LEVEL_ZOFFSET_VP);
@@ -593,7 +592,7 @@ void RTS::handleData() {
       }
       else if (recdat.data[0] == 3) { // Enter the tone interface
         waitway = 6;
-        queue.enqueue_now(F("G28\nG1 F200 Z0.0"));
+        queue.enqueue_now(F("G28\nG1F200Z0"));
         updateFan0();
         sendData(1, Wait_VP);
         gotoPage(ID_AutoHome_L, ID_AutoHome_D);
@@ -926,10 +925,10 @@ void RTS::handleData() {
       if (recdat.data[0] == 1) { // Save the button
         settings.save();
         waitway = 6;
-        queue.enqueue_now(F("G28Z\nG1 F200 Z0.0"));
+        queue.enqueue_now(F("G28Z\nG1F200Z0"));
       }
       else if (recdat.data[0] == 4) {
-        queue.enqueue_now(F("G34\nG1 F200 Z0.0"));
+        queue.enqueue_now(F("G34\nG1F200Z0"));
       }
       else if (recdat.data[0] == 5) {
         #if ENABLED(FIX_MOUNTED_PROBE)
@@ -1544,7 +1543,7 @@ void RTS::updateTempBed() {
 }
 
 void RTS::updateFan0() {
-  TERN_(HAS_FAN, sendData(thermalManager.fan_speed[0], FAN_SPEED_VP));
+  TERN_(HAS_FAN, sendData(fans[0].speed, FAN_SPEED_VP));
 }
 
 void RTS::onIdle() {
@@ -1554,7 +1553,7 @@ void RTS::onIdle() {
   // Print the file before the power is off.
   if (!power_off_type_yes) {
     if (!poweroff_continue || (lcd_sd_status && poweroff_continue)) {
-      sendData(ExchangePageBase, ExchangepageAddr);
+      gotoPage(ID_Startup);
       if (startprogress < 0) startprogress = 0;
       if (startprogress < 56) sendData(startprogress, START1_PROCESS_ICON_VP);
       delay(80);
@@ -1618,7 +1617,7 @@ void RTS::onIdle() {
 
   if (pause_action_flag && !sdcard_pause_check && marlin.printingIsPaused() && !planner.has_blocks_queued()) {
     pause_action_flag = false;
-    queue.enqueue_now(F("G0 F3000 X0 Y0\nM18 S0"));
+    queue.enqueue_now(F("G0F3000X0Y0\nM84S0"));
   }
 
   TERN_(HAS_Z_AXIS, sendData(motion.position.z * 10.0f, AXIS_Z_COORD_VP));
