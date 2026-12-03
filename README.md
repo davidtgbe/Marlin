@@ -114,11 +114,11 @@ You have two options to install/update this firmware:
     - [Marlin configurations](https://github.com/MarlinFirmware/Configurations/tree/import-2.1.x/config/examples/Anet) can also be a place to take a look. **Don't copy paste these files** as there could be a version mismatch between them and this repo.
     - Fine tunning could be needed (e.g. XYZE [steps](https://marlinfw.org/docs/gcode/M092.html) or offsets, Jerks, JD, LA, etc).
 
-4. Build project with platform.io on VS code is recommended. Default environment to build is set to **Anet_ET4_OpenBLT**.
+3. Build project with platform.io on VS code is recommended. Default environment to build is set to **Anet_ET4_OpenBLT**.
    There are many tutorials on the web. You can follow them, **ADAPTING** steps to build this project. This one [here](/docs/Tutorials/build-es.md) in spanish made by me, and just another one [here](https://3daddict.com/marlin-2-0-beginner-guide-for-3d-printer-firmware/).
-5. If everything went well, you will find marlin binary files with extension **.[elf|bin|srec]**, generated in the build output folder:
+4. If everything went well, you will find marlin binary files with extension **.[elf|bin|srec]**, generated in the build output folder:
 ```
-<src_code_base_folder>\.pio\build\ET4\
+<src_code_base_folder>\.pio\build\Anet_ET4_OpenBLT\
 ```
 
 ## Step two Flashing/Installing the firmware  
@@ -132,7 +132,7 @@ You have two options to install/update this firmware:
 - **Option B >** If you are going to use the firmware **with** bootloader (environment Anet_ET4_OpenBLT):
   - You need to flash the bootloader from address **0x08000000**. This step needs to be performed just once, so, you can skip this step if you have already done so. You can download the precompiled bootloader [binary](https://github.com/davidtgbe/openblt/releases), or, you can build it yourself from source code using [STM32 Cube IDE](https://www.st.com/en/development-tools/stm32cubeide.html).
   - After flashing the BL, you can disconnect your flasher, it will not be used anymore.
-  - Now it is time to install de firmware. BL will assist us in this task, so, you must use a SD-CARD **OR** USB-PC/microboot to flash perform this step.
+  - Now it is time to install the firmware. BL will assist us in this task, so, you must use a SD-CARD **OR** USB-PC/microboot to perform this step.
     - SD-CARD -> Copy file **firmware.srec** from build folder (step 1.5) in the root folder of the SD-CARD.
     - USB-PC/microboot -> 
       - Download microboot software. It is uploaded to github and you can download it from [here](https://github.com/davidtgbe/openblt/archive/master.zip).
