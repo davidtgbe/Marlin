@@ -156,6 +156,19 @@ If you use bootloader, you **must not use the flasher to install/update the FW**
 [PC-USB update process](https://www.feaser.com/openblt/doku.php?id=manual:microboot)
 [OpenBLT project](https://github.com/davidtgbe/openblt)
 
+## Step Three: Post-flash Setup
+
+After flashing Marlin (especially when upgrading from an older version), you need to initialize EEPROM and calibrate your printer-specific parameters:
+
+1. **Reset EEPROM** to the new firmware defaults (`M502`, then `M500`).
+2. **PID Autotune** for hotend (`M303 E0 S200 C3 U`) and bed (`M303 E-1 S60 C3 U`).
+3. **Extruder / Axis Steps** (`M92`) if using a non-stock extruder.
+4. **Probe Offset** (`M851 X<x> Y<y> Z<z>` or via the **Probe Offset Wizard** on the LCD).
+5. **Bed Leveling** (`G28`, `G29`, `M420 S1 Z10`, then `M500` to save the mesh).
+6. *(Optional)* Calibrate **Linear Advance** (`M900 K...`) and **Input Shaping** (`M593 F...`).
+
+You can use [`config/david_printer_setup.gcode`](/config/david_printer_setup.gcode) as a ready-to-use reference/template G-code (adjusting `M851`, `M92`, and `M301`/`M304` to your own printer) and run it from SD or Pronterface.
+
 ## Hardware
 
 ![Board](docs/Tutorials/media/et4board.jpg)
