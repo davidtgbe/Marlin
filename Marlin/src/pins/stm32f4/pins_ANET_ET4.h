@@ -62,7 +62,9 @@
   // Not working. 512 Bytes are not enough to store all config settings. Tested: Replaced with AT24C256 IC and it works fine. 
   #define I2C_SDA_PIN                       PB11
   #define I2C_SCL_PIN                       PB10
-  #define MARLIN_EEPROM_SIZE                0x200                // 4Kb (From Datasheet)
+  #ifndef MARLIN_EEPROM_SIZE
+    #define MARLIN_EEPROM_SIZE              0x200                // 4Kb (From Datasheet)
+  #endif
 #endif
 
 //
