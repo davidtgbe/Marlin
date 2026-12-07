@@ -27,7 +27,7 @@ M145 S1 H240 B90 F0  ; ABS/PETG
 M413 S1              ; Power-Loss Recovery ON
 M412 S1              ; Sensor de filamento ON
 M603 L300.00 U420.00 ; Longitud carga (300) / descarga (420) Bowden
-M900 K0.52           ; Linear Advance calibrado
+M900 K0.7            ; Linear Advance calibrado
 M593 F0              ; Input Shaping a 0 (hasta calibrar)
 
 ; === 7. Guardar ajustes básicos ===
