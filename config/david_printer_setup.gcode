@@ -3,8 +3,7 @@ M502
 
 ; === 2. Unidades y filamento ===
 G21                  ; Unidades en mm
-M149 C               ; Unidades en Celsius
-M200 S0 D1.75        ; Extrusión volumétrica desactivada
+M200 S0 D1.75        ; Extrusi?n volum?trica desactivada
 
 ; === 3. Pasos, velocidades y aceleraciones ===
 M92 X80.00 Y80.00 Z400.00 E415.00
@@ -15,7 +14,7 @@ M205 B20000.00 S0.00 T0.00 J0.018
 
 ; === 4. Offsets (Home y 3D Touch) ===
 M206 X0.00 Y0.00 Z0.00
-M851 X-36.00 Y-8.00 Z-2.09
+M851 X-36.00 Y-8.00 Z-2.20
 
 ; === 5. PID (Hotend y Cama) y Presets ===
 M301 P28.07 I2.15 D91.52
@@ -27,14 +26,15 @@ M145 S1 H240 B90 F0  ; ABS/PETG
 M413 S1              ; Power-Loss Recovery ON
 M412 S1              ; Sensor de filamento ON
 M603 L300.00 U420.00 ; Longitud carga (300) / descarga (420) Bowden
-M900 K0.7            ; Linear Advance calibrado
-M593 F0              ; Input Shaping a 0 (hasta calibrar)
+M900 K0.5            ; Linear Advance calibrado
+M593 X F31             ; Input Shaping X
+M593 Y F25             ; Input Shaping Y
 
-; === 7. Guardar ajustes básicos ===
+; === 7. Guardar ajustes b?sicos ===
 M500
 
-; === 8. Homing y nueva malla de nivelación ===
-; M190 S60           ; Descomenta si quieres nivelar con cama a 60 °C
+; === 8. Homing y nueva malla de nivelaci?n ===
+; M190 S60           ; Descomenta si quieres nivelar con cama a 60 ?C
 G28
 G29
 M420 S1 Z10.00       ; Activar malla con fade height de 10 mm
