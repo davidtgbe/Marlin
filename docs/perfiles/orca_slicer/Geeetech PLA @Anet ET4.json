@@ -1,0 +1,30 @@
+{
+    "filament_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "filament_settings_id": [
+        "Geeetech PLA @Anet ET4"
+    ],
+    "from": "User",
+    "inherits": "Generic PLA @Creality",
+    "name": "Geeetech PLA @Anet ET4",
+    "nozzle_temperature": [
+        "185"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "195"
+    ],
+    "nozzle_temperature_range_high": [
+        "190"
+    ],
+    "nozzle_temperature_range_low": [
+        "175"
+    ],
+    "version": "2.3.2.90",
+    "hot_plate_temp_initial_layer": [
+        "60"
+    ],
+    "hot_plate_temp": [
+        "60"
+    ]
+}

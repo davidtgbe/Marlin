@@ -1,0 +1,51 @@
+{
+    "emit_machine_limits_to_gcode": "1",
+    "from": "User",
+    "inherits": "Creality Ender-3 V2 0.4 nozzle",
+    "name": "Anet ET4 V2 0.4 nozzle",
+    "printer_extruder_id": [
+        "1"
+    ],
+    "printer_extruder_variant": [
+        "Direct Drive Standard"
+    ],
+    "printer_settings_id": "Anet ET4 V2 0.4 nozzle",
+    "retraction_speed": [
+        "25"
+    ],
+    "version": "2.3.2.90",
+    "retraction_length": [
+        "4.5"
+    ],
+    "deretraction_speed": [
+        "25"
+    ],
+    "machine_max_acceleration_x": [
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_y": [
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_e": [
+        "800",
+        "800"
+    ],
+    "machine_max_acceleration_extruding": [
+        "500",
+        "500"
+    ],
+    "machine_max_acceleration_retracting": [
+        "1000",
+        "1000"
+    ],
+    "machine_max_speed_z": [
+        "5",
+        "5"
+    ],
+    "machine_max_speed_e": [
+        "25",
+        "25"
+    ]
+}
